@@ -1,0 +1,20 @@
+# LarkFlow core harness (loop / memory / sandbox / resilience / compaction / tools / agents)
+# = pure Python stdlib. Nothing required to run the loop itself.
+#
+# Retrieval pillar (hybrid BM25 + dense RAG, runs OFFLINE with HashEmbedder):
+numpy>=1.24         # vector math for the dense index (BM25 + RRF are pure stdlib)
+#
+# Tooling:
+pytest>=7.0         # run the test suite
+requests>=2.31      # only for DeepSeekLLM (real model calls)
+#
+# Optional production swaps (the offline demo & tests need NONE of these):
+#   sentence-transformers   # STEmbedder — real bge/MiniLM embeddings (replaces HashEmbedder)
+#   faiss-cpu               # swap VectorIndex brute-force for ANN at scale
+#   langfuse                # LangfuseExporter — real trace observability (replaces local Tracer export)
+#   pymupdf                 # corpus.py PDF ingestion (or pdfplumber / pypdf — any one works)
+#
+# For a real auto-editing pipeline (App A, not needed for the offline demo):
+#   faster-whisper          # ASR / transcription
+#   ffmpeg-python           # cutting / rendering (needs ffmpeg on PATH)
+#   scenedetect             # shot boundary detection
